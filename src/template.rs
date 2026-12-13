@@ -11,6 +11,18 @@ body { margin: 0; }
   margin: 0 auto;
   padding: 45px;
 }
+.markdown-body pre,
+.markdown-body pre code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@media print {
+  .markdown-body {
+    max-width: none;
+    margin: 0;
+    padding: 20px;
+  }
+}
 @media (max-width: 767px) {
   .markdown-body { padding: 15px; }
 }
