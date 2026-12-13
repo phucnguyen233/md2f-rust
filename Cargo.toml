@@ -1,0 +1,10 @@
+[package]
+name = "md2f"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1.0.105"
+clap = { version = "4.6.10", features = ["derive"] }
+pulldown-cmark = { version = "0.13.6", default-features = false, features = ["html"] }
+pulldown-cmark-escape = "0.11.0"
