@@ -1,0 +1,48 @@
+name: Release
+
+on:
+  release:
+    types: [prereleased]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build ${{ matrix.asset }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            target: aarch64-apple-darwin
+            asset: md2f-macos-aarch64
+            executable: md2f
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+            asset: md2f-windows-x86_64.exe
+            executable: md2f.exe
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      - name: Build executable
+        run: cargo build --locked --release --target ${{ matrix.target }}
+        shell: bash
+
+      - name: Prepare release asset
+        run: |
+          mkdir -p dist
+          cp "target/${{ matrix.target }}/release/${{ matrix.executable }}" "dist/${{ matrix.asset }}"
+        shell: bash
+
+      - name: Upload to GitHub Release
+        run: gh release upload "$GITHUB_REF_NAME" "dist/${{ matrix.asset }}" --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
